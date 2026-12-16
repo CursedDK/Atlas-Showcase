@@ -6,6 +6,17 @@ When I return to a project, I want my coding agent to answer two questions quick
 
 Atlas pairs a searchable index of the code with engineering notes stored as plain Markdown. The index helps locate the implementation. The notes preserve decisions that are hard to infer from the code alone.
 
+## How an agent gets context
+
+```mermaid
+flowchart TD
+    A[Local source files] --> B[Code index]
+    B --> C[Atlas search]
+    D[Markdown notes] --> C
+    C --> E[CLI or MCP server]
+    E --> F[Coding agent]
+```
+
 ## An example
 
 Imagine picking up a bug where two customers can book the same appointment.
